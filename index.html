@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sauti — Keep the station on</title>
-<meta name="description" content="Sauti is internet radio for small stations with real voices: a weekly schedule, live presenter hand-back, layered fallbacks, and a listener page that needs no app. Five pilot places open.">
+<title>Sauti: Internet radio that stays on air</title>
+<meta name="description" content="Sauti runs internet radio stations in production: weekly schedules, live presenter hand-back, layered fallbacks, and a listener page that needs no app. Open for station partners and investors.">
 <meta name="theme-color" content="#f1eadc">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="Sauti — Keep the station on">
-<meta property="og:description" content="A control room for stations run by people, not racks. Weekly schedules, live takeovers that hand back, and no dead air.">
+<meta property="og:title" content="Sauti: Internet radio that stays on air">
+<meta property="og:description" content="A control room for stations run by people, not racks. Weekly schedules, live handovers, and no dead air. Running in production and open for partners.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317140f'/%3E%3Cpath d='M12 32h6m4-10v20m8-28v36m8-26v16m8-22v28m8-16v4' stroke='%23f1eadc' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E">
 <style id="base">
@@ -680,7 +680,7 @@ button{font:inherit;color:inherit}
 .fit-group+.fit-group{margin-top:22px}
 .fit-label{display:flex;align-items:center;gap:8px;margin:15px 0 7px;font:600 .59rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .fit-label i{width:8px;height:8px;background:var(--teal);flex:none}
-.fit-label.no i{background:var(--red)}
+.fit-label.next i{background:var(--amber)}
 .fit ul li{
   position:relative;
   padding:8px 0 8px 17px;
@@ -690,10 +690,10 @@ button{font:inherit;color:inherit}
   line-height:1.45;
 }
 .fit ul li::before{content:"+";position:absolute;left:0;top:8px;color:var(--teal);font:600 .8rem/1.4 var(--mono)}
-.fit .not-yet li::before{content:"−";color:var(--red)}
+.fit .next-up li::before{content:"→";color:var(--amber-ink)}
 .fit .fit-foot{margin-top:17px;color:var(--ink-2);font:500 .57rem/1.45 var(--mono);letter-spacing:.05em;text-transform:uppercase}
-.pilot{position:relative;overflow:hidden;background:var(--red-dark);color:var(--paper);border-top:1.5px solid var(--ink)}
-.pilot::before{
+.partners{position:relative;overflow:hidden;background:var(--red-dark);color:var(--paper);border-top:1.5px solid var(--ink)}
+.partners::before{
   content:"";
   position:absolute;
   top:-170px;
@@ -704,31 +704,41 @@ button{font:inherit;color:inherit}
   border-radius:50%;
   box-shadow:0 0 0 42px rgba(241,234,220,.04),0 0 0 84px rgba(241,234,220,.035);
 }
-.pilot .section-label{color:var(--paper)}
-.pilot .section-head h2 em{color:var(--amber);font-style:italic}
-.pilot .section-head .lede{color:rgba(241,234,220,.8)}
-.pilot-cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pilot-card{
+.partners .section-label{color:var(--paper)}
+.partners .section-head h2 em{color:var(--amber);font-style:italic}
+.partners .section-head .lede{color:rgba(241,234,220,.8)}
+.proof{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:0 0 28px;
+  border-top:1px solid rgba(241,234,220,.35);
+  border-bottom:1px solid rgba(241,234,220,.35);
+}
+.proof li{padding:17px 22px 19px 0;border-right:1px solid rgba(241,234,220,.22)}
+.proof li+li{padding-left:22px}
+.proof li:last-child{padding-right:0;border-right:0}
+.proof b{
+  display:block;
+  margin-bottom:6px;
+  color:var(--amber);
+  font:600 .58rem/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.proof span{display:block;color:rgba(241,234,220,.82);font-size:.88rem;line-height:1.55}
+.partner-cards{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.partner-card{
   background:var(--paper);
   border:1.5px solid var(--ink);
   box-shadow:7px 7px 0 var(--ink);
   color:var(--ink);
   padding:24px;
 }
-.pilot-card h3{font-size:1.75rem;line-height:1.03;letter-spacing:-.035em}
-.pilot-card ul{margin-top:16px}
-.pilot-card li{
-  display:grid;
-  grid-template-columns:20px 1fr;
-  gap:8px;
-  padding:10px 0;
-  border-top:1px solid var(--line);
-  color:var(--ink-2);
-  font-size:.87rem;
-  line-height:1.45;
-}
-.pilot-card li .num{color:var(--red-dark);font:600 .57rem/1.45 var(--mono)}
-.pilot-foot{
+.partner-tag{margin-bottom:10px;color:var(--red-dark);font:600 .57rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.partner-card h3{font-size:1.62rem;line-height:1.04;letter-spacing:-.035em}
+.partner-card p{margin-top:12px;color:var(--ink-2);font-size:.88rem;line-height:1.6}
+.partner-foot{
   position:relative;
   display:flex;
   align-items:center;
@@ -739,10 +749,30 @@ button{font:inherit;color:inherit}
   padding-top:23px;
   border-top:1px solid rgba(241,234,220,.35);
 }
-.pilot-foot p{max-width:56ch;color:rgba(241,234,220,.8);font-size:.94rem;line-height:1.6}
-.pilot-foot p strong{color:var(--paper);font-weight:500}
-.pilot-foot .pilot-small{margin-top:8px;color:rgba(241,234,220,.85);font:500 .58rem/1.5 var(--mono);letter-spacing:.04em}
-.pilot-foot .button{flex:none}
+.partner-foot p{max-width:58ch;color:rgba(241,234,220,.8);font-size:.94rem;line-height:1.6}
+.partner-foot p strong{color:var(--paper);font-weight:500}
+.partner-foot .partner-small{margin-top:8px;color:rgba(241,234,220,.85);font:500 .58rem/1.5 var(--mono);letter-spacing:.04em}
+.partner-foot .button{flex:none}
+.roadmap{background:var(--paper-2)}
+.roadmap-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,48px);align-items:start}
+.roadmap-col{border:1.5px solid var(--ink);background:var(--paper-3);box-shadow:7px 7px 0 rgba(23,20,15,.14)}
+.roadmap-col h3{padding:13px 18px;border-bottom:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .61rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.roadmap-col--now h3{background:var(--teal);color:var(--paper)}
+.roadmap-col--next h3{background:var(--amber);color:var(--ink)}
+.roadmap-col--now ul{padding:8px 18px 14px}
+.roadmap-col--now li{position:relative;padding:9px 0 9px 19px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;line-height:1.5}
+.roadmap-col--now li:first-child{border-top:0}
+.roadmap-col--now li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--teal);font:600 .7rem/1.5 var(--mono)}
+.roadmap-list{padding:4px 18px 8px}
+.roadmap-list li{padding:13px 0;border-top:1px solid var(--line)}
+.roadmap-list li:first-child{border-top:0}
+.roadmap-list div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.roadmap-list strong{font:400 1.14rem/1.2 var(--serif);letter-spacing:-.015em}
+.roadmap-list .tag{flex:none;padding:3px 6px;border:1px solid var(--amber-ink);color:var(--amber-ink);font:600 .53rem/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.roadmap-list p{margin-top:5px;color:var(--ink-2);font-size:.83rem;line-height:1.55}
+.roadmap-note{max-width:76ch;margin-top:24px;color:var(--ink-2);font:500 .62rem/1.65 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.roadmap-note a{color:var(--red-dark);text-decoration:none;border-bottom:1px solid currentColor}
+.roadmap-note a:hover{color:var(--ink)}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(42px,7vw,100px);align-items:start}
 .faq-side h2{margin:14px 0 20px;font-size:clamp(2.45rem,4.4vw,4.15rem);line-height:.98;letter-spacing:-.045em}
 .faq-side .lede{font-size:.98rem}
@@ -887,6 +917,7 @@ button{font:inherit;color:inherit}
   .fit{max-width:560px}
   .faq-grid{grid-template-columns:1fr;gap:42px}
   .faq-side{max-width:570px}
+  .roadmap-grid{grid-template-columns:1fr;gap:30px}
   .contact-inner{grid-template-columns:1fr;gap:26px}
   .contact h2{max-width:15ch}
   .footer-top{grid-template-columns:1fr 1fr;gap:28px}
@@ -950,9 +981,15 @@ button{font:inherit;color:inherit}
   .layer .state{grid-column:2;justify-self:start;margin-top:7px}
   .people{grid-template-columns:1fr}
   .person:nth-child(even){padding-left:0;border-left:0}
-  .pilot-cards{grid-template-columns:1fr}
-  .pilot-foot{display:block}
-  .pilot-foot .button{margin-top:20px;width:100%}
+  .proof{grid-template-columns:1fr}
+  .proof li{padding:13px 0;border-right:0;border-bottom:1px solid rgba(241,234,220,.22)}
+  .proof li+li{padding-left:0}
+  .proof li:last-child{border-bottom:0}
+  .partner-cards{grid-template-columns:1fr}
+  .partner-foot{display:block}
+  .partner-foot .button{margin-top:20px;width:100%}
+  .roadmap-list div{display:block}
+  .roadmap-list .tag{display:inline-block;margin-top:6px}
   .footer-top{grid-template-columns:1fr;gap:22px}
   .footer-word{font-size:clamp(7rem,31vw,15rem)}
   .footer-bottom{align-items:flex-start}
@@ -974,9 +1011,9 @@ button{font:inherit;color:inherit}
   .console-title{font-size:1.85rem}
   .console-next{font-size:.56rem}
   .contact-email{font-size:1.35rem}
-  .pilot-card{padding:20px}
+  .partner-card{padding:20px}
   .fit{padding:20px}
-  .pilot .section-head h2{font-size:clamp(2.3rem,11vw,3.2rem)}
+  .partners .section-head h2{font-size:clamp(2.3rem,11vw,3.2rem)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -991,7 +1028,7 @@ button{font:inherit;color:inherit}
 <div class="site-topline">
   <div class="wrap topline-inner">
     <span>Internet radio for stations with something to say</span>
-    <span>Pilot / five places / 2026</span>
+    <span>Production / open for partners</span>
   </div>
 </div>
 <header class="site-head">
@@ -1008,10 +1045,11 @@ button{font:inherit;color:inherit}
       <a href="#week">The week</a>
       <a href="#desk">The desk</a>
       <a href="#fallbacks">Fallbacks</a>
-      <a href="#pilot">Pilot</a>
+      <a href="#partners">Partners</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="button head-cta" href="mailto:n42611750@gmail.com?subject=Sauti%20pilot">Join the pilot</a>
+    <a class="button head-cta" href="mailto:n42611750@gmail.com?subject=Sauti%20partnership">Partner with us</a>
   </div>
 </header>
 
@@ -1025,10 +1063,10 @@ button{font:inherit;color:inherit}
           <span>on. <em>Take the mic</em></span>
           <span>when it matters.</span>
         </h1>
-        <p class="hero-lede">Sauti runs the music, the weekly schedule, and the hand-back after a live show. You keep your voice, your people, and your reason for broadcasting.</p>
+        <p class="hero-lede">Sauti is a control room for internet radio, running stations in production effectivley. It handles your music and weekly schedule, hands the station to a presenter when they go live, and takes it back when they close the mic. Your voice stays on air. Your listeners don't hear dead air.</p>
         <div class="hero-actions">
-          <a class="button" href="mailto:n42611750@gmail.com?subject=Sauti%20pilot%20enquiry">
-            Bring your station
+          <a class="button" href="mailto:n42611750@gmail.com?subject=Sauti%20partnership">
+            Partner with us
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
           </a>
           <a class="button button--ghost" href="#week">
@@ -1039,7 +1077,7 @@ button{font:inherit;color:inherit}
         <ul class="hero-facts">
           <li><b>Live hand-back</b>in seconds, not at the end of the hour</li>
           <li><b>Listeners</b>no app and no account</li>
-          <li><b>Playout</b>minutes of your choice planned ahead</li>
+          <li><b>Production</b>already on air, built to scale</li>
         </ul>
       </div>
       <div class="hero-console">
@@ -1097,14 +1135,14 @@ button{font:inherit;color:inherit}
         <div><p class="section-label"><span>01</span>The station</p></div>
         <div>
           <h2 id="station-title">A station is a promise that someone will be there.</h2>
-          <p class="lede">Not a folder of audio files. A station has a shape: the breakfast show, the request hour, the voice that says goodnight. Sauti is built around that shape and the people who make it happen.</p>
+          <p class="lede">Not a folder of audio files. A station has a shape: the breakfast show, the request hour, the voice that says goodnight. Sauti is made for that shape and the people who make it happen.</p>
         </div>
       </header>
       <div class="about-intro">
         <div class="about-copy">
           <p>Sauti runs the ordinary hours without asking for attention. It knows when to get out of the way. That is most of the work of running a station. The rest belongs to you.</p>
-          <p>Your library, your playlists, your presenters and your weekly grid live in one place. No encoder settings to remember before breakfast. No spreadsheet holding the schedule together. No engineer on call for the quiet hours.</p>
-          <p>The result is a control room small enough to learn in an afternoon, and reliable enough to leave on air when no one is in the building. Sauti is a station that runs itself, until you take the mic.</p>
+          <p>Your library, playlists, presenters and weekly grid live in one place. The encoder settings are already handled, the schedule is not held together by a spreadsheet, and nobody has to be on call through the quiet hours.</p>
+          <p>The control room is small enough to learn in an afternoon and steady enough to leave on air when the building is empty. Sauti is already doing that for real stations, and it is built to keep doing it as more listeners arrive.</p>
         </div>
         <figure class="about-note">
           <blockquote>“The schedule is a promise. The fallback is how you keep it.”</blockquote>
@@ -1225,7 +1263,7 @@ button{font:inherit;color:inherit}
           <span><i class="is-live"></i>Live desk</span>
           <span><i class="is-talk"></i>Talk</span>
         </div>
-        <p class="week-credit">ZeroRadio is a sample schedule for demonstration. Your board will be built from your own playlists, shows, presenters and time zone.</p>
+        <p class="week-credit">ZeroRadio is a sample schedule to show how a week fits together. Your board will be built from your own playlists, shows, presenters and time zone.</p>
       </div>
     </div>
   </section>
@@ -1236,7 +1274,7 @@ button{font:inherit;color:inherit}
         <div><p class="section-label"><span>03</span>The desk</p></div>
         <div>
           <h2 id="desk-title">When the mic opens, everything else gets out of the way.</h2>
-          <p class="lede">Going live feels like stepping into a show, you never wrestle the software. Presenters use their own credentials with BUTT or any standard Icecast source client. Sauti takes over in about two seconds.</p>
+          <p class="lede">Going live should feel like stepping into a show, not wrestling with software. Presenters use their own credentials with BUTT or any standard Icecast source client. Sauti takes over in about two seconds.</p>
         </div>
       </header>
       <div class="desk-grid">
@@ -1288,7 +1326,7 @@ button{font:inherit;color:inherit}
         <div><p class="section-label"><span>04</span>Fallbacks</p></div>
         <div>
           <h2 id="fallbacks-title">Silence is not a fallback.</h2>
-          <p class="lede">Sauti keeps the next minutes (of your choice) playout planned. If a file, a schedule or a connection lets you down, the station climbs down a ladder until it finds something it can trust.</p>
+          <p class="lede">By default, Sauti keeps the next twenty minutes of playout planned. If a file, a schedule or a connection lets you down, the station climbs down a ladder until it finds something it can trust.</p>
         </div>
       </header>
       <div class="fallback-layout">
@@ -1344,7 +1382,7 @@ button{font:inherit;color:inherit}
         <div><p class="section-label"><span>05</span>The people</p></div>
         <div>
           <h2 id="people-title">More voice than budget.</h2>
-          <p class="lede">Sauti is for stations with a small crew and a clear reason to exist. A weekly schedule and a laptop are enough to begin.</p>
+          <p class="lede">Sauti is for stations with a small crew and a clear reason to exist. A weekly schedule and a laptop are enough to begin. The platform grows with you as your audience does.</p>
         </div>
       </header>
       <div class="audience-grid">
@@ -1381,82 +1419,143 @@ button{font:inherit;color:inherit}
           </article>
         </div>
         <aside class="fit">
-          <h3>Before you apply</h3>
+          <h3>Is Sauti a fit?</h3>
           <div class="fit-group">
             <p class="fit-label"><i></i>A good fit if you</p>
             <ul>
-              <li>have a weekly rhythm, not just a one-off stream</li>
-              <li>are run by a small team, not a department</li>
+              <li>run a weekly schedule, not a one-off stream</li>
+              <li>work with a small team, not a department</li>
               <li>want live shows without a studio engineer</li>
-              <li>can bring the rights and permissions for your audio</li>
-              <li>can commit to a season of feedback and calls</li>
+              <li>hold the rights and permissions for your audio</li>
+              <li>want a platform that grows with your audience</li>
             </ul>
           </div>
-          <div class="fit-group not-yet">
-            <p class="fit-label no"><i></i>Not yet if you need</p>
+          <div class="fit-group next-up">
+            <p class="fit-label next"><i></i>Still in the workshop</p>
             <ul>
-              <li>ad scheduling, billing or subscriptions</li>
-              <li>browser go-live or a mobile presenter app</li>
-              <li>HLS, a CDN or a licensed FM transmitter</li>
+              <li>ad scheduling, billing and subscriptions</li>
+              <li>browser go-live and a mobile presenter app</li>
+              <li>HLS, CDN capacity and licensed FM transmission</li>
               <li>audience analytics beyond listener counts</li>
             </ul>
           </div>
-          <p class="fit-foot">One station per account during the pilot.</p>
-          <p class="fit-foot">More features will be added only after the first five finish their pilot season.</p>
+          <p class="fit-foot">One station per account today. More is on the way.</p>
+          <p class="fit-foot">Billing and subscription terms will be announced after consultation with partners and stakeholders.</p>
         </aside>
       </div>
     </div>
   </section>
 
-  <section class="section pilot" id="pilot" aria-labelledby="pilot-title">
+  <section class="section partners" id="partners" aria-labelledby="partners-title">
     <div class="wrap">
       <header class="section-head">
-        <div><p class="section-label"><span>06</span>Pilot</p></div>
+        <div><p class="section-label"><span>06</span>Partners</p></div>
         <div>
-          <h2 id="pilot-title">Five stations. <em>One honest season.</em></h2>
-          <p class="lede">We are opening five places to stations that will actually use Sauti. Not a demo, not a waitlist: your library, your weekly schedule, your presenters and your listeners, with us close enough to respond to artifacts and feedback.</p>
+          <h2 id="partners-title">The first season is done. <em>The next chapter needs partners.</em></h2>
+          <p class="lede">Sauti has run real stations through full production weeks. Breakfast shows, live desks, empty-studio overnights, and every handover in between. The platform is ready for more stations, and we are ready to build the next version with people who believe local radio is worth the work.</p>
         </div>
       </header>
-      <div class="pilot-cards">
-        <article class="pilot-card">
-          <h3>What pilot stations get</h3>
-          <ul>
-            <li><span class="num">01</span><span>A working station on the pilot host</span></li>
-            <li><span class="num">02</span><span>Help loading and checking your library</span></li>
-            <li><span class="num">03</span><span>A weekly schedule in your time zone</span></li>
-            <li><span class="num">04</span><span>Presenter credentials and connection cards</span></li>
-            <li><span class="num">05</span><span>A public listener page and playlog export</span></li>
-            <li><span class="num">06</span><span>A direct line to the team building it</span></li>
-          </ul>
+      <ul class="proof">
+        <li>
+          <b>First season complete</b>
+          <span>Stations ran full weeks on Sauti. The season is finished, and the platform is still on air.</span>
+        </li>
+        <li>
+          <b>Built for the quiet hours</b>
+          <span>Schedules held through restarts, failures and empty studios. Listeners kept hearing a station.</span>
+        </li>
+        <li>
+          <b>Ready for more</b>
+          <span>The same platform is built to carry more stations, more presenters and heavier listener traffic as we grow.</span>
+        </li>
+      </ul>
+      <div class="partner-cards">
+        <article class="partner-card">
+          <p class="partner-tag">Station partners</p>
+          <h3>Bring your station. Keep your voice.</h3>
+          <p>Put your schedule, presenters, library and audience on Sauti. We will set up the platform, train your desk, and agree terms directly with you. No self-service maze.</p>
         </article>
-        <article class="pilot-card">
-          <h3>What we ask</h3>
-          <ul>
-            <li><span class="num">01</span><span>A real station with a reason to broadcast</span></li>
-            <li><span class="num">02</span><span>A weekly rhythm you can and must sustain</span></li>
-            <li><span class="num">03</span><span>One fews minutes call every other week</span></li>
-            <li><span class="num">04</span><span>Permission to use anonymised lessons</span></li>
-            <li><span class="num">05</span><span>Patience for the first season of feedback and improvements</span></li>
-          </ul>
+        <article class="partner-card">
+          <p class="partner-tag">Investors</p>
+          <h3>Fund the next version.</h3>
+          <p>We are building billing, subscriptions, ad scheduling and proper analytics. If you invest in local media and useful infrastructure, we should talk about what comes next.</p>
+        </article>
+        <article class="partner-card">
+          <p class="partner-tag">Distribution</p>
+          <h3>Help us carry the signal.</h3>
+          <p>HLS, CDN capacity, mobile delivery, licensed FM. If you run infrastructure or reach audiences we should meet, there is a place for you in this.</p>
+        </article>
+        <article class="partner-card">
+          <p class="partner-tag">Community</p>
+          <h3>Put a station in your community.</h3>
+          <p>NGOs, campuses, faith networks and local media groups. If you have a message and an audience, we can help you run a station properly.</p>
         </article>
       </div>
-      <div class="pilot-foot">
+      <div class="partner-foot">
         <div>
-          <p><strong>Five places.</strong> One station per account. If it is not a fit, we will tell you why.</p>
-          <p class="pilot-small">Pricing is not published yet. If you apply and get invited, terms are agreed in writing before setup.</p>
+          <p><strong>Commercial terms are agreed directly, in writing, before any station goes on air.</strong> Billing and subscription options will be announced after consultation with our partners and stakeholders.</p>
+          <p class="partner-small">Early partners help set the terms, the roadmap and the standard. You deal with the people building the platform, not a ticket queue.</p>
         </div>
-        <a class="button button--dark" href="mailto:n42611750@gmail.com?subject=Sauti%20pilot%20application">
-          Apply for a spot
+        <a class="button button--dark" href="mailto:n42611750@gmail.com?subject=Sauti%20partnership">
+          Start a conversation
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
         </a>
       </div>
     </div>
   </section>
 
+  <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div><p class="section-label"><span>07</span>Roadmap</p></div>
+        <div>
+          <h2 id="roadmap-title">On air now. In the workshop next.</h2>
+          <p class="lede">Sauti is not a concept deck. The core platform is running in production. The next set of tools is in active development, and we are building them with the stations and partners who will use them.</p>
+        </div>
+      </header>
+      <div class="roadmap-grid">
+        <div class="roadmap-col roadmap-col--now">
+          <h3>Running in production</h3>
+          <ul>
+            <li>Weekly schedules in your own time zone</li>
+            <li>Automated playout with a planned horizon</li>
+            <li>Live presenter handover and hand-back</li>
+            <li>Four-layer fallback with no visible silence</li>
+            <li>Per-presenter credentials you can revoke</li>
+            <li>Public listener page, no app required</li>
+            <li>Play log for every hour on air</li>
+          </ul>
+        </div>
+        <div class="roadmap-col roadmap-col--next">
+          <h3>In development</h3>
+          <ul class="roadmap-list">
+            <li>
+              <div><strong>Billing, subscriptions and ad scheduling</strong><span class="tag">In design</span></div>
+              <p>We are shaping the commercial model with station partners and stakeholders. Billing and subscription options will be announced after those consultations.</p>
+            </li>
+            <li>
+              <div><strong>Browser go-live and a mobile presenter app</strong><span class="tag">In development</span></div>
+              <p>So a presenter can open a laptop or a phone and go live without installing an encoder.</p>
+            </li>
+            <li>
+              <div><strong>HLS, CDN and licensed FM transmission</strong><span class="tag">In development</span></div>
+              <p>More ways to carry the signal, including partnerships with transmitter operators and networks.</p>
+            </li>
+            <li>
+              <div><strong>Audience analytics beyond listener counts</strong><span class="tag">In development</span></div>
+              <p>When people listen, how long they stay, and which shows bring them back.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="roadmap-note">We don't publish dates we can't keep. We ship when a feature is ready for air. If you want to help shape one of these, <a href="mailto:n42611750@gmail.com?subject=Sauti%20roadmap">tell us</a>.</p>
+    </div>
+  </section>
+
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div class="faq-side">
-        <p class="section-label"><span>07</span>Questions</p>
+        <p class="section-label"><span>08</span>Questions</p>
         <h2 id="faq-title">Plain answers.</h2>
         <p class="lede">If yours is not here, write to us. A person reads it.</p>
         <a class="contact-link" href="mailto:n42611750@gmail.com?subject=Sauti%20question">Ask a question</a>
@@ -1465,7 +1564,7 @@ button{font:inherit;color:inherit}
         <details open>
           <summary>What is Sauti?</summary>
           <div class="answer">
-            <p>A web-based control room for an internet radio station. It handles your library, weekly schedule, automated playout, live presenter takeovers, and the public stream.</p>
+            <p>A web-based control room for an internet radio station. It handles your library, weekly schedule, automated playout, live presenter takeovers, and the public stream. It is running in production now.</p>
           </div>
         </details>
         <details>
@@ -1477,7 +1576,7 @@ button{font:inherit;color:inherit}
         <details>
           <summary>What do I need to go live?</summary>
           <div class="answer">
-            <p>A computer, a microphone, and a standard Icecast source client such as BUTT. Sauti gives each presenter their own connection details. Browser-based go-live is not part of the pilot.</p>
+            <p>A computer, a microphone, and a standard Icecast source client such as BUTT. Sauti gives each presenter their own connection details. Browser go-live and a mobile presenter app are in development.</p>
           </div>
         </details>
         <details>
@@ -1495,19 +1594,31 @@ button{font:inherit;color:inherit}
         <details>
           <summary>What if something fails?</summary>
           <div class="answer">
-            <p>Sauti by default keeps about twenty minutes of playout planned. If the plan cannot continue, it moves through the station default playlist, a safety rotation, and finally an emergency bed. The goal is no listener visible silence while the control room recovers.</p>
+            <p>By default, Sauti keeps about twenty minutes of playout planned. If the plan cannot continue, it moves through the station default playlist, a safety rotation, and finally an emergency bed. The goal is simple: no listener should hear silence while the control room recovers.</p>
           </div>
         </details>
         <details>
           <summary>Can I play any music I like?</summary>
           <div class="answer">
-            <p>Only if you have the rights to broadcast it. You are responsible for permissions and any public performance royalties. Sauti does not supply music licences or report royalties to collecting societies during the pilot. Start with your own recordings, music you have licensed, or appropriately licensed Creative Commons work.</p>
+            <p>Only if you have the rights to broadcast it. You are responsible for permissions and any public performance royalties. Sauti does not supply music licences or report royalties to collecting societies. Start with your own recordings, music you have licensed, or appropriately licensed Creative Commons work.</p>
           </div>
         </details>
         <details>
-          <summary>How much does it cost, and when can I join?</summary>
+          <summary>How much does it cost?</summary>
           <div class="answer">
-            <p>The first version is in a five station pilot. Pricing is not published yet, and there is no self-service signup. If you are invited, we agree the terms in writing before setup. <a href="mailto:n42611750@gmail.com?subject=Sauti%20pilot%20application">Tell us about your station</a> if you would like one of the places.</p>
+            <p>Billing and subscription options will be announced after consultation with our partners and stakeholders. Until then, commercial terms are agreed directly with each station partner in writing before setup. There is no self-service signup yet, so talk to us.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Where is Sauti today?</summary>
+          <div class="answer">
+            <p>Sauti is in production. The first season is complete and the platform is running live stations. The commercial layer and the next set of presenter tools are in development and will be shaped with our partners.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Are you looking for investors and partners?</summary>
+          <div class="answer">
+            <p>Yes. We are actively looking for station partners, investors and distribution partners. Tell us what you bring and what you want to build. <a href="mailto:n42611750@gmail.com?subject=Sauti%20partnership">Start a conversation</a>.</p>
           </div>
         </details>
       </div>
@@ -1517,13 +1628,13 @@ button{font:inherit;color:inherit}
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-inner">
       <div>
-        <p class="contact-label">08 / Get in touch</p>
-        <h2 id="contact-title">Tell us what your station sounds like.</h2>
+        <p class="contact-label">09 / Get in touch</p>
+        <h2 id="contact-title">Bring us a station, a partnership, or a hard question.</h2>
       </div>
       <div class="contact-copy">
-        <p>Its domain, Its name, its week, the people behind the mic. That is enough to start a conversation about the pilot.</p>
-        <p>We will read every email and respond personally. No auto-replies, no form spam, no newsletter.</p>
-        <a class="contact-email" href="mailto:n42611750@gmail.com?subject=Sauti%20station">Contact us</a>
+        <p>Tell us what you run, what you want to build, or where you think Sauti should go next. A real person reads every email and replies personally.</p>
+        <p>We don't run a newsletter, and you won't get an auto-reply.</p>
+        <a class="contact-email" href="mailto:n42611750@gmail.com?subject=Sauti%20enquiry">Email the team</a>
       </div>
     </div>
   </section>
@@ -1540,23 +1651,24 @@ button{font:inherit;color:inherit}
           <span class="brand-word">Sauti</span>
           <span class="brand-sub">Internet radio<br>for real stations</span>
         </a>
-        <p><strong>Sauti.</strong> Internet radio for stations with something to say. Built around the week, the handover, the quiet work in between, the people who make it happen and the listeners who tune in.</p>
+        <p><strong>Sauti.</strong> Internet radio for stations with something to say. Running in production, shaped by the week, the handover and the people who make it happen.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#station">The station</a>
         <a href="#week">The week</a>
         <a href="#desk">The desk</a>
         <a href="#fallbacks">Fallbacks</a>
-        <a href="#pilot">Pilot</a>
+        <a href="#partners">Partners</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="#faq">Questions</a>
         <a href="mailto:n42611750@gmail.com?subject=Sauti%20enquiry">Email</a>
       </nav>
-      <p>Pilot season / 2026<br>Five places. One station per account.</p>
+      <p>Production platform / 2026<br>Open for station partners and investors.</p>
     </div>
     <div class="footer-word" aria-hidden="true">Sauti<span>.</span></div>
     <div class="footer-bottom">
       <span>© 2026 Sauti. All rights reserved.</span>
-      <span>Built by <a href="https://www." target="_blank" rel="noopener">Zero Studio</a> in Nairobi, Kenya.</span>
+      <span>Built by Zero Studio in Nairobi, Kenya.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
